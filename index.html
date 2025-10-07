@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kenzo - Portfolio UI/UX Designer spécialisé dans la conception d'interfaces web">
+    <title>Kenzo - Portfolio UI/UX Designer</title>
+    <style>
+        :root {
+            --color-primary: #5B5FED;
+            --color-primary-hover: #4B4FDD;
+            --color-bg: #EEEEEE;
+            --color-card: #FFFFFF;
+            --color-text: #000000;
+            --color-text-light: #444444;
+            --color-text-muted: #888888;
+            --color-border: #5B63D3;
+            --color-project-bg: #D1D5DB;
+            --spacing-unit: 20px;
+            --border-radius: 20px;
+            --border-radius-sm: 18px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background: var(--color-bg);
+            padding: 40px 20px 60px;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            align-items: stretch;
+            max-height: calc(100vh - 100px);
+        }
+
+        /* Cards communes */
+        .card {
+            background: var(--color-card);
+            border-radius: var(--border-radius);
+            padding: 40px;
+        }
+
+        /* Colonnes avec hauteur complète */
+        .column-1,
+        .column-2,
+        .column-3 {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            height: 100%;
+        }
+
+        /* Colonne 1 */
+        .intro-card {
+            padding: 45px 40px;
+        }
+
+        .subtitle {
+            color: var(--color-text-muted);
+            font-size: 15px;
+            margin-bottom: 12px;
+            font-weight: 400;
+        }
+
+        .title {
+            font-size: 32px;
+            font-weight: 500;
+            color: var(--color-text);
+            margin-bottom: 18px;
+            letter-spacing: -0.5px;
+        }
+
+        .description {
+            color: var(--color-text-light);
+            font-size: 16px;
+        }
+
+        /* Grille d'icônes - prend l'espace restant */
+        .icons-container {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            flex: 1;
+        }
+
+        .icons-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .icon-box {
+            border-radius: var(--border-radius);
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: #F0F0F0;
+            padding: 15px;
+        }
+
+        .icon-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* Colonne 2 */
+        .avatar-card {
+            padding: 60px 40px 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            overflow: hidden;
+            flex: 1;
+        }
+
+        .avatar-container {
+            width: 100%;
+            max-width: 320px;
+        }
+
+        .avatar-img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .contact-card {
+            padding: 35px 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .contact-text {
+            text-align: center;
+            font-size: 18px;
+            color: #333;
+        }
+
+        /* Boutons */
+        .btn {
+            background: var(--color-primary);
+            color: white;
+            border: none;
+            padding: 15px 50px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover,
+        .btn:focus {
+            background: var(--color-primary-hover);
+            transform: translateY(-2px);
+            outline: 2px solid var(--color-primary);
+            outline-offset: 2px;
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-block {
+            width: 100%;
+            padding: 16px;
+        }
+
+        /* Colonne 3 */
+        .tags-card {
+            padding: 35px 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .tags-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: var(--color-card);
+            color: var(--color-border);
+            padding: 13px 26px;
+            border-radius: 50px;
+            border: 1.5px solid var(--color-border);
+            font-size: 15px;
+            font-weight: 400;
+            white-space: nowrap;
+        }
+
+        /* Carte projets prend l'espace restant */
+        .projects-card {
+            padding: 45px 40px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 500;
+            margin-bottom: 35px;
+            text-align: center;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+            flex: 1;
+        }
+
+        .project-box {
+            background: var(--color-project-bg);
+            border-radius: var(--border-radius-sm);
+            aspect-ratio: 1;
+            transition: var(--transition);
+        }
+
+        .project-box:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Section outils mobile */
+        .tools-section {
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .column-3 {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 20px 15px;
+            }
+
+            .container {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .card {
+                padding: 30px 25px;
+            }
+
+            .intro-card {
+                padding: 35px 28px;
+            }
+
+            .icons-container {
+                display: none;
+            }
+
+            .avatar-card {
+                padding: 30px 25px 0;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tools-section {
+                display: block;
+                background: var(--color-card);
+                border-radius: var(--border-radius);
+                padding: 30px 20px;
+            }
+
+            .tools-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+
+            .btn {
+                padding: 14px 40px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .tag {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+
+            .tools-grid {
+                gap: 12px;
+            }
+        }
+
+        /* Accessibilité */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Focus visible pour navigation clavier */
+        *:focus-visible {
+            outline: 2px solid var(--color-primary);
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <!-- Colonne 1 -->
+        <section class="column-1">
+            <article class="card intro-card">
+                <p class="subtitle">Spécialiste UI / UX Design</p>
+                <h1 class="title">JE SUIS KENZO</h1>
+                <p class="description">Je conçois des interfaces web claires, intuitives et orientées résultats.</p>
+            </article>
+
+            <div class="card icons-container" 
+            aria-label="Technologies maîtrisées">
+            <h2 class="section-title">JE MAITRISE</h2>
+                <div class="icons-row">
+                    <div class="icon-box" aria-label="Figma">
+                        <img src="src/img/figma.png" alt="Figma" class="icon-img" loading="lazy">
+                    </div>
+                    <div class="icon-box" aria-label="Adobe">
+                        <img src="src/img/adobe.png" alt="Adobe" class="icon-img" loading="lazy">
+                    </div>
+                    <div class="icon-box" aria-label="Photoshop">
+                        <img src="src/img/photoshop.png" alt="Photoshop" class="icon-img" loading="lazy">
+                    </div>
+                    <div class="icon-box" aria-label="WordPress">
+                        <img src="src/img/Illustrator.png" alt="Illustrator" class="icon-img" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="icons-row">
+                    <div class="icon-box" aria-label="CSS3">
+                        <img src="src/img/css.png" alt="CSS3" class="icon-img" loading="lazy">
+                    </div>
+                    <div class="icon-box" aria-label="HTML5">
+                        <img src="src/img/html.png" alt="HTML5" class="icon-img" loading="lazy">
+                    </div>
+                    <div class="icon-box" aria-label="JavaScript">
+                        <img src="src/img/javascript.png" alt="JavaScript" class="icon-img" loading="lazy">
+                    </div>
+                    <div class="icon-box" aria-label="React">
+                        <img src="src/img/react.png" alt="React" class="icon-img" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Colonne 2 -->
+        <section class="column-2">
+            <div class="card avatar-card">
+                <div class="avatar-container">
+                    <img src="src/img/avatar.png" alt="Portrait de Kenzo" class="avatar-img" loading="eager">
+                </div>
+            </div>
+
+            <article class="card contact-card">
+                <p class="contact-text">On discute ensemble ?</p>
+                <a href="mailto:kenzo@example.com" class="btn" role="button">Prendre contact !</a>
+            </article>
+        </section>
+
+        <!-- Colonne 3 -->
+        <section class="column-3">
+            <div class="card tags-card" aria-label="Profil">
+                <div class="tags-row">
+                    <span class="tag">23 ans</span>
+                    <span class="tag">étudiant en mastère</span>
+                </div>
+                <div class="tags-row">
+                    <span class="tag">Créatif</span>
+                    <span class="tag">Collaboratif</span>
+                </div>
+                <div class="tags-row">
+                    <span class="tag">Polyvalent</span>
+                </div>
+            </div>
+
+            <article class="card projects-card">
+                <h2 class="section-title">MES PROJETS</h2>
+                <div class="projects-grid" role="list">
+                    <div class="project-box" role="listitem" aria-label="Projet 1"></div>
+                    <div class="project-box" role="listitem" aria-label="Projet 2"></div>
+                    <div class="project-box" role="listitem" aria-label="Projet 3"></div>
+                </div>
+                <button class="btn btn-block" id="projectsBtn">Mes projets</button>
+            </article>
+        </section>
+
+        <!-- Section outils mobile -->
+        <section class="tools-section" aria-label="Technologies maîtrisées">
+            <div class="tools-grid">
+                <div class="icon-box"><img src="src/img/figma.png" alt="Figma" class="icon-img" loading="lazy"></div>
+                <div class="icon-box"><img src="src/img/adobe.png" alt="Adobe" class="icon-img" loading="lazy"></div>
+                <div class="icon-box"><img src="src/img/photoshop.png" alt="Photoshop" class="icon-img" loading="lazy"></div>
+                <div class="icon-box"><img src="src/img/Illustrator.png" alt="Illustrator" class="icon-img" loading="lazy"></div>
+                <div class="icon-box"><img src="src/img/css.png" alt="CSS3" class="icon-img" loading="lazy"></div>
+                <div class="icon-box"><img src="src/img/html.png" alt="HTML5" class="icon-img" loading="lazy"></div>
+                <div class="icon-box"><img src="src/img/javascript.png" alt="JavaScript" class="icon-img" loading="lazy"></div>
+                <div class="icon-box"><img src="src/img/react.png" alt="React" class="icon-img" loading="lazy"></div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Optimisation: Utilisation de la délégation d'événements
+        document.getElementById('projectsBtn')?.addEventListener('click', () => {
+            // TODO: Remplacer l'alert par une navigation réelle
+            window.location.href = '/projets';
+        });
+
+        // Optimisation: Chargement différé des images
+        if ('loading' in HTMLImageElement.prototype) {
+            // Le navigateur supporte loading="lazy" nativement
+        } else {
+            // Fallback pour les navigateurs plus anciens
+            const images = document.querySelectorAll('img[loading="lazy"]');
+            images.forEach(img => {
+                img.src = img.src;
+            });
+        }
+    </script>
+</body>
+</html>
